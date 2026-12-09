@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Osteria La Vache Folle — Aosta</title>
+<style>
+  :root {
+    --brown: #5a3e2b;
+    --cream: #f5efe6;
+    --gold: #c9a227;
+    --dark: #2b2118;
+    --red: #8b2e2e;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background: var(--cream);
+    color: var(--dark);
+    line-height: 1.6;
+  }
+  /* ---------- HEADER ---------- */
+  header {
+    background: linear-gradient(rgba(43,33,24,0.75), rgba(43,33,24,0.85)),
+                url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1600') center/cover;
+    color: #fff;
+    text-align: center;
+    padding: 80px 20px 60px;
+    position: relative;
+  }
+  header h1 {
+    font-size: 2.8rem;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.6);
+  }
+  header p.subtitle {
+    font-style: italic;
+    font-size: 1.2rem;
+    color: var(--gold);
+  }
+  .lang-switch {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    display: flex;
+    gap: 8px;
+  }
+  .lang-switch button {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid var(--gold);
+    color: #fff;
+    padding: 6px 12px;
+    cursor: pointer;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    transition: all 0.25s;
+  }
+  .lang-switch button:hover,
+  .lang-switch button.active {
+    background: var(--gold);
+    color: var(--dark);
+  }
+
+  /* ---------- NAV ---------- */
+  nav {
+    background: var(--brown);
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 10px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  nav a {
+    color: var(--cream);
+    text-decoration: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    transition: background 0.2s;
+  }
+  nav a:hover { background: var(--gold); color: var(--dark); }
+
+  /* ---------- SECTIONS ---------- */
+  section {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 60px 20px;
+  }
+  section h2 {
+    text-align: center;
+    font-size: 2rem;
+    color: var(--brown);
+    margin-bottom: 10px;
+  }
+  section h2::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 3px;
+    background: var(--gold);
+    margin: 12px auto 30px;
+  }
+  .intro { text-align: center; font-size: 1.1rem; max-width: 700px; margin: 0 auto 30px; }
+
+  /* ---------- MENU ---------- */
+  .menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+  @media (max-width: 700px) { .menu-grid { grid-template-columns: 1fr; } }
+  .menu-category h3 {
+    color: var(--red);
+    font-size: 1.4rem;
+    margin-bottom: 15px;
+    border-bottom: 2px dashed var(--gold);
+    padding-bottom: 6px;
+  }
+  .menu-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .menu-item .name { font-weight: bold; }
+  .menu-item .desc { font-size: 0.88rem; color: #6b5b4a; font-style: italic; margin-top: 2px; }
+  .menu-item .price { color: var(--brown); font-weight: bold; white-space: nowrap; }
+
+  /* ---------- GALLERY ---------- */
+  .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  @media (max-width: 700px) { .gallery { grid-template-columns: 1fr 1fr; } }
+  .gallery img {
+    width: 100%; height: 220px; object-fit: cover;
+    border-radius: 6px; border: 3px solid #fff;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+  }
+  .gallery img:hover { transform: scale(1.04); box-shadow: 0 6px 20px rgba(0,0,0,0.3); }
+
+  /* ---------- LIGHTBOX ---------- */
+  .lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.92);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+  }
+  .lightbox.active { display: flex; }
+  .lightbox img {
+    max-width: 90vw;
+    max-height: 85vh;
+    border-radius: 6px;
+    box-shadow: 0 0 40px rgba(0,0,0,0.8);
+  }
+  .lightbox .close {
+    position: absolute;
+    top: 20px; right: 30px;
+    font-size: 2.5rem;
+    color: #fff;
+    background: none;
+    border: none;
+    cursor: pointer;
+    line-height: 1;
+  }
+  .lightbox .nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 2.5rem;
+    color: #fff;
+    background: rgba(255,255,255,0.1);
+    border: none;
+    cursor: pointer;
+    padding: 10px 18px;
+    border-radius: 6px;
+    transition: background 0.2s;
+  }
+  .lightbox .nav-btn:hover { background: rgba(255,255,255,0.25); }
+  .lightbox .prev { left: 20px; }
+  .lightbox .next { right: 20px; }
+  /* ---------- RESERVATION ---------- */
+  .reserve-section {
+    background: linear-gradient(rgba(43,33,24,0.85), rgba(43,33,24,0.85)),
+                url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600') center/cover fixed;
+    padding: 70px 20px;
+    text-align: center;
+    color: #fff;
+  }
+  .reserve-section h2 { color: var(--gold); }
+  .reserve-section h2::after { background: var(--gold); }
+  .reserve-section p { max-width: 600px; margin: 0 auto 30px; font-size: 1.1rem; }
+  .reserve-btn {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--dark);
+    padding: 16px 40px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 4px 15px rgba(201,162,39,0.4);
+  }
+  .reserve-btn:hover {
+    background: #e0b83a;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(201,162,39,0.6);
+  }
+
+  /* ---------- REVIEWS ---------- */
+  .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  @media (max-width: 900px) { .reviews-grid { grid-template-columns: 1fr; } }
+  .review-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 24px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    border-top: 4px solid var(--gold);
+    transition: transform 0.3s;
+  }
+  .review-card:hover { transform: translateY(-5px); }
+  .review-stars { color: var(--gold); font-size: 1.3rem; margin-bottom: 10px; }
+  .review-text { font-style: italic; margin-bottom: 14px; color: #444; }
+  .review-author { font-weight: bold; color: var(--brown); font-size: 0.95rem; }
+  .review-source { font-size: 0.8rem; color: #999; }
+  .rating-summary {
+    text-align: center;
+    margin-bottom: 35px;
+    font-size: 1.2rem;
+  }
+  .rating-summary .big-score {
+    font-size: 3rem;
+    font-weight: bold;
+    color: var(--brown);
+    vertical-align: middle;
+  }
+  .rating-summary .stars { color: var(--gold); font-size: 1.8rem; vertical-align: middle; }
+
+  /* ---------- MAP ---------- */
+  .map-container {
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+    border: 4px solid #fff;
+  }
+  .map-container iframe { display: block; width: 100%; height: 400px; border: 0; }
+
+  /* ---------- INFO ---------- */
+  .info-block {
+    background: var(--brown);
+    color: var(--cream);
+    border-radius: 10px;
+    padding: 40px 30px;
+    text-align: center;
+  }
+  .info-block p { margin: 8px 0; font-size: 1.05rem; }
+  .info-block a { color: var(--gold); text-decoration: none; }
+  .info-block h3 { margin-top: 20px; color: var(--gold); font-size: 1.2rem; }
+  .hours { display: inline-block; text-align: left; margin-top: 8px; }
+  .hours span { display: block; }
+  .closed { color: #e07a7a; }
+
+  footer {
+    background: var(--dark);
+    color: #bbb;
+    text-align: center;
+    padding: 20px;
+    font-size: 0.85rem;
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="lang-switch">
+    <button onclick="setLang('fr')" id="btn-fr">FR</button>
+    <button onclick="setLang('en')" id="btn-en">EN</button>
+    <button onclick="setLang('it')" id="btn-it">IT</button>
+  </div>
+  <h1>Osteria La Vache Folle</h1>
+  <p class="subtitle" data-i18n="subtitle">Cucina tipica valdostana — Aosta</p>
+</header>
+
+<nav>
+  <a href="#about" data-i18n="nav_about">La maison</a>
+  <a href="#menu" data-i18n="nav_menu">Menu</a>
+  <a href="#gallery" data-i18n="nav_gallery">Photos</a>
+  <a href="#reviews" data-i18n="nav_reviews">Avis</a>
+  <a href="#info" data-i18n="nav_info">Infos</a>
+</nav>
+
+<!-- ABOUT -->
+<section id="about">
+  <h2 data-i18n="about_title">La maison</h2>
+  <p class="intro" data-i18n="about_text">
+    Au cœur d'Aoste, l'Osteria La Vache Folle vous accueille dans une ambiance
+    rustique et chaleureuse, avec ses célèbres cloches de vaches suspendues au plafond.
+    Une cuisine traditionnelle italienne et valdostana, à savourer entre amis ou en famille.
+  </p>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <h2 data-i18n="menu_title">Menu</h2>
+  <div class="menu-grid">
+
+    <!-- ANTIPASTI -->
+    <div class="menu-category">
+      <h3 data-i18n="cat_antipasti">Antipasti</h3>
+      <div class="menu-item">
+        <div><div class="name" data-i18n="ant1_name">Antipasto démodé</div><div class="desc" data-i18n="ant1_desc"></div></div>
+        <div class="price">€ 24</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="name" data-i18n="ant2_name">Salumi misti di nostra produzione</div><div class="desc" data-i18n="ant2_desc"></div></div>
+        <div class="price">€ 14</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="name" data-i18n="ant3_name">Lonzino profumato al genepì con salsa tonnata</div><div class="desc" data-i18n="ant3_desc"></div></div>
+        <div class="price">€ 12</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="name" data-i18n="ant4_name">Insalatina con mele, uova, pomodori, vinaigrette e formaggietto alla piastra</div><div class="desc" data-i18n="ant4_desc"></div></div>
+        <div class="price">€ 11</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="name" data-i18n="ant5_name">Tartare di viande salée su letto di mele condita con olio e limone</div><div class="desc" data-i18n="ant5_desc"></div></div>
+        <div class="price">€ 15</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="name" data-i18n="ant6_name">Ratatouille di verdure</div><div class="desc" data-i18n="ant6_desc"></div></div>
+        <div class="price">€ 9</div>
+      </div>
+    </div>
+    <!-- PRIMI PIATTI -->
+    <div class="menu-category">
+      <h3 data-i18n="cat_primi">Primi piatti</h3>
+      <div class="menu-item">
+        <div><div class="name" data-i18n="pri1_name">Fonduta di fontina con patate a vapore e pane lardellato</div><div class="desc" data-i18n="pri1_desc"></div></div>
+        <div class="price">€ 15</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="name" data-i18n="pri2_name">Zuppa di carne di vacca straccotta con fagioli</div><div class="desc" data-i18n="pri2_desc"></div></div>
+        <div class="price">€ 11</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="name" data-i18n="pri3_name">Tagliolini al ragù di manzo sfumato al rosmarino</div><div class="desc" data-i18n="pri3_desc"></div></div>
+        <div class="price">€ 13</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="name" data-i18n="pri4_name">Ravioli alla fonduta spolverati di pane nero</div><div class="desc" data-i18n="pri4_desc"></div></div>
+        <div class="price">€ 15</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="name" data-i18n="pri5_name">Risotto ai funghi porcini e lumache</div><div class="desc" data-i18n="pri5_desc"></div></div>
+        <div class="price">€ 14</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="name" data-i18n="pri6_name">Polenta alla valdostana</div><div class="desc" data-i18n="pri6_desc"></div></div>
+        <div class="price">€ 12</div>
+      </div>
+    </div>
+
+    <!-- SECONDI PIATTI -->
+    <div class="menu-category">
+      <h3 data-i18n="cat_secondi">Secondi piatti</h3>
+      <div class="menu-item">
+        <div><div class="name" data-i18n="sec1_name">Trota iridea "d'acqua di sorgente di Morgex" al vino bianco</div><div class="desc" data-i18n="sec1_desc"></div></div>
+        <div class="price">€ 15</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="name" data-i18n="sec2_name">La ValdoSTRana con patate su letto di insalata</div><div class="desc" data-i18n="sec2_desc"></div></div>
+        <div class="price">€ 15</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="name" data-i18n="sec3_name">Haché di manzo e maiale su letto di mocetta con patate e lardo</div><div class="desc" data-i18n="sec3_desc"></div></div>
+        <div class="price">€ 15</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="name" data-i18n="sec4_name">Salsiccia al finocchietto (di nostra produzione) con fonduta e polenta</div><div class="desc" data-i18n="sec4_desc"></div></div>
+        <div class="price">€ 15</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="name" data-i18n="sec5_name">Carbonada di vacca con polenta</div><div class="desc" data-i18n="sec5_desc"></div></div>
+        <div class="price">€ 15</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="name" data-i18n="sec6_name">Verdure saltate con pomodoro piccantino e polenta</div><div class="desc" data-i18n="sec6_desc"></div></div>
+        <div class="price">€ 12</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="name" data-i18n="sec7_name">Entrecôte grigliata con i sali aromatici di Tera Libra</div><div class="desc" data-i18n="sec7_desc"></div></div>
+        <div class="price">€ 24</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="name" data-i18n="sec8_name">Entrecôte gratinata con il Bleu d'Aoste</div><div class="desc" data-i18n="sec8_desc"></div></div>
+        <div class="price">€ 25</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="name" data-i18n="sec9_name">Grigliata di carne mista con zucchine e patate</div><div class="desc" data-i18n="sec9_desc"></div></div>
+        <div class="price">€ 21</div>
+      </div>
+    </div>
+    <!-- BEVANDE -->
+    <div class="menu-category">
+      <h3 data-i18n="cat_drinks">Cocktails &amp; Birre</h3>
+      <div class="menu-item">
+        <div><div class="name" data-i18n="drink1">Cocktails (Americano, Negroni, Sbagliato, Gin Tonic, Gin Lemon, Cuba Libre, Mojito, Margarita, Caipirinha, Caipiroska, Vodka Sour, Whisky Sour, Long Island, Old Fashioned, Daiquiri, Paloma)</div></div>
+        <div class="price">€ 7</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="name" data-i18n="drink2">Tuborg (alla spina)</div></div>
+        <div class="price">€ 3 / 6</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="name" data-i18n="drink3">Grimbergen Blanche (alla spina)</div></div>
+        <div class="price">€ 4 / 7</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="name" data-i18n="drink4">Brooklyn IPA (alla spina)</div></div>
+        <div class="price">€ 4 / 7</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div style="text-align: center; margin-top: 40px; font-size: 0.9rem; color: #666;">
+    <p data-i18n="coperto">Coperto € 3.00 a persona (pane, acqua e digestivi di nostra produzione)</p>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <h2 data-i18n="gallery_title">Photos</h2>
+  <div class="gallery" id="galleryGrid">
+    <img src="images/salumi.jpg" alt="Salumi e formaggi" onclick="openLightbox(0)">
+    <img src="images/cocktail.jpg" alt="Cocktail e birra" onclick="openLightbox(1)">
+    <img src="images/menu-board.jpg" alt="Menu cocktails" onclick="openLightbox(2)">
+    <img src="images/spritz.jpg" alt="Spritz" onclick="openLightbox(3)">
+    <img src="images/margarita.jpg" alt="Margarita" onclick="openLightbox(4)">
+    <img src="images/mojito.jpg" alt="Mojito" onclick="openLightbox(5)">
+  </div>
+</section>
+<!-- RESERVATION -->
+<section class="reserve-section" id="reserve">
+  <h2 data-i18n="reserve_title">Réserver une table</h2>
+  <p data-i18n="reserve_text">Venez découvrir nos saveurs valdôtaines. Réservez dès maintenant par téléphone, WhatsApp ou e-mail.</p>
+  <a href="https://wa.me/390165230845?text=Bonjour%2C%20je%20souhaite%20r%C3%A9server%20une%20table%20%C3%A0%20l%27Osteria%20La%20Vache%20Folle."
+     target="_blank" class="reserve-btn" data-i18n="reserve_btn">
+    📞 Réserver maintenant
+  </a>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <h2 data-i18n="reviews_title">Avis des clients</h2>
+  <div class="rating-summary">
+    <span class="big-score">4.4</span>
+    <span class="stars">★★★★☆</span><br>
+    <small data-i18n="reviews_count">Basé sur 3 666 avis Google</small>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text" data-i18n="rev1_text">"Un endroit parfait pour la cuisine italienne traditionnelle. Décor rustique magnifique avec des cloches de vaches au plafond. Tables en bois et antiquités qui ajoutent une atmosphère montagnarde."</p>
+      <div class="review-author">— Client Google</div>
+      <div class="review-source" data-i18n="rev1_source">il y a 1 mois</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text" data-i18n="rev2_text">"À Aoste, La Vache Folle est un trésor d'ambiance et de saveurs ! Nous étions trois et avons été conquis par la cuisine authentique."</p>
+      <div class="review-author">— Client Google</div>
+      <div class="review-source" data-i18n="rev2_source">il y a 3 mois</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text" data-i18n="rev3_text">"Service impeccable : personnel local, chaleureux et accueillant. Cuisine et saveurs très locales. Parking juste devant, idéal pour une soirée détendue."</p>
+      <div class="review-author">— Client Google</div>
+      <div class="review-source" data-i18n="rev3_source">il y a 5 mois</div>
+    </div>
+  </div>
+</section>
+<!-- MAP -->
+<section id="map">
+  <h2 data-i18n="map_title">Nous trouver</h2>
+  <div class="map-container">
+    <iframe
+      src="https://www.google.com/maps?q=Osteria+La+Vache+Folle+Aosta&output=embed"
+      loading="lazy"
+      allowfullscreen
+      referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+  </div>
+</section>
+
+<!-- INFO -->
+<section id="info">
+  <h2 data-i18n="info_title">Informations</h2>
+  <div class="info-block">
+    <p>📍 <span data-i18n="addr">Aoste (AO), Italie — adresse exacte sur Google Maps</span></p>
+    <p>📞 <a href="tel:+390165230845">+39 0165 230845</a></p>
+    <p>💬 <a href="https://wa.me/390165230845" target="_blank">WhatsApp</a></p>
+    <h3 data-i18n="hours_title">Horaires d'ouverture</h3>
+    <div class="hours">
+      <span data-i18n="hours_week">Lun – Mar : 12:00–14:30 / 19:00–22:00</span>
+      <span class="closed" data-i18n="closed">Mer : fermé</span>
+      <span data-i18n="hours_weekend">Jeu – Dim : 12:00–14:30 / 19:00–22:00</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© <span id="year">2026</span> Osteria La Vache Folle — Aosta. <span data-i18n="footer">Tous droits réservés.</span></p>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <button class="close" onclick="closeLightbox()">×</button>
+  <button class="nav-btn prev" onclick="changeImage(-1)">‹</button>
+  <img id="lightboxImg" src="" alt="">
+  <button class="nav-btn next" onclick="changeImage(1)">›</button>
+</div>
+<script>
+/* ============ TRANSLATIONS ============ */
+const translations = {
+  fr: {
+    subtitle: "Cucina tipica valdostana — Aosta",
+    nav_about: "La maison", nav_menu: "Menu", nav_gallery: "Photos", nav_reviews: "Avis", nav_info: "Infos",
+    about_title: "La maison",
+    about_text: "Au cœur d'Aoste, l'Osteria La Vache Folle vous accueille dans une ambiance rustique et chaleureuse, avec ses célèbres cloches de vaches suspendues au plafond. Une cuisine traditionnelle italienne et valdostana, à savourer entre amis ou en famille.",
+    menu_title: "Menu",
+    cat_antipasti: "Antipasti", cat_primi: "Primi piatti", cat_secondi: "Secondi piatti", cat_drinks: "Cocktails & Bières",
+    ant1_name: "Antipasto démodé", ant1_desc: "Assortiment « à l'ancienne » de charcuteries, fromages et spécialités maison",
+    ant2_name: "Salumi misti di nostra produzione", ant2_desc: "Assortiment de charcuteries de notre production",
+    ant3_name: "Lonzino profumato al genepì con salsa tonnata", ant3_desc: "Longe de porc parfumée au génépi, sauce thon-câpres",
+    ant4_name: "Insalatina con mele, uova, pomodori, vinaigrette e formaggietto alla piastra", ant4_desc: "Petite salade pommes, œufs, tomates, vinaigrette et fromage grillé à la plancha",
+    ant5_name: "Tartare di viande salée su letto di mele condita con olio e limone", ant5_desc: "Tartare de viande séchée sur lit de pommes, assaisonné à l'huile et au citron",
+    ant6_name: "Ratatouille di verdure", ant6_desc: "Ratatouille de légumes",
+    pri1_name: "Fonduta di fontina con patate a vapore e pane lardellato", pri1_desc: "Fondue de fontina, pommes de terre vapeur et pain lardé",
+    pri2_name: "Zuppa di carne di vacca straccotta con fagioli", pri2_desc: "Soupe de bœuf longuement mijoté aux haricots",
+    pri3_name: "Tagliolini al ragù di manzo sfumato al rosmarino", pri3_desc: "Tagliolini, sauce bœuf mijotée au romarin",
+    pri4_name: "Ravioli alla fonduta spolverati di pane nero", pri4_desc: "Raviolis à la fondue, chapelure de pain noir",
+    pri5_name: "Risotto ai funghi porcini e lumache", pri5_desc: "Risotto aux cèpes et escargots",
+    pri6_name: "Polenta alla valdostana", pri6_desc: "Polenta gratinée à la mode valdôtaine (fromage fondu)",
+    sec1_name: "Trota iridea \"d'acqua di sorgente di Morgex\" al vino bianco", sec1_desc: "Truite arc-en-ciel (eau de source de Morgex) au vin blanc",
+    sec2_name: "La ValdoSTRana con patate su letto di insalata", sec2_desc: "Spécialité maison de la maison, pommes de terre et salade",
+    sec3_name: "Haché di manzo e maiale su letto di mocetta con patate e lardo", sec3_desc: "Haché de bœuf et porc sur lit de mocetta (viande séchée), pommes de terre et lard",
+    sec4_name: "Salsiccia al finocchietto (di nostra produzione) con fonduta e polenta", sec4_desc: "Saucisse au fenouil sauvage (production maison), fondue et polenta",
+    sec5_name: "Carbonada di vacca con polenta", sec5_desc: "Daube de bœuf à la valdôtaine, servie avec polenta",
+    sec6_name: "Verdure saltate con pomodoro piccantino e polenta", sec6_desc: "Légumes sautés, tomate relevée et polenta",
+    sec7_name: "Entrecôte grigliata con i sali aromatici di Tera Libra", sec7_desc: "Entrecôte grillée, sels aromatiques Tera Libra",
+    sec8_name: "Entrecôte gratinata con il Bleu d'Aoste", sec8_desc: "Entrecôte gratinée au fromage Bleu d'Aoste",
+    sec9_name: "Grigliata di carne mista con zucchine e patate", sec9_desc: "Grillade de viandes mélangées, courgettes et pommes de terre",
+    drink1: "Cocktails (Americano, Negroni, Sbagliato, Gin Tonic, Gin Lemon, Cuba Libre, Mojito, Margarita, Caipirinha, Caipiroska, Vodka Sour, Whisky Sour, Long Island, Old Fashioned, Daiquiri, Paloma)", drink2: "Tuborg (à la pression)", drink3: "Grimbergen Blanche (à la pression)", drink4: "Brooklyn IPA (à la pression)",
+    coperto: "Couvert € 3.00 par personne (pain, eau et digestifs maison)",
+    gallery_title: "Photos",
+    reserve_title: "Réserver une table",
+    reserve_text: "Venez découvrir nos saveurs valdôtaines. Réservez dès maintenant par téléphone, WhatsApp ou e-mail.",
+    reserve_btn: "📞 Réserver maintenant",
+    reviews_title: "Avis des clients",
+    reviews_count: "Basé sur 3 666 avis Google",
+    rev1_text: "\"Un endroit parfait pour la cuisine italienne traditionnelle. Décor rustique magnifique avec des cloches de vaches au plafond. Tables en bois et antiquités qui ajoutent une atmosphère montagnarde.\"",
+    rev2_text: "\"À Aoste, La Vache Folle est un trésor d'ambiance et de saveurs ! Nous étions trois et avons été conquis par la cuisine authentique.\"",
+    rev3_text: "\"Service impeccable : personnel local, chaleureux et accueillant. Cuisine et saveurs très locales. Parking juste devant, idéal pour une soirée détendue.\"",
+    rev1_source: "il y a 1 mois", rev2_source: "il y a 3 mois", rev3_source: "il y a 5 mois",
+    map_title: "Nous trouver",
+    info_title: "Informations",
+    addr: "Aoste (AO), Italie — adresse exacte sur Google Maps",
+    hours_title: "Horaires d'ouverture",
+    hours_week: "Lun – Mar : 12:00–14:30 / 19:00–22:00",
+    closed: "Mer : fermé",
+    hours_weekend: "Jeu – Dim : 12:00–14:30 / 19:00–22:00",
+    footer: "Tous droits réservés."
+  },
+  en: {
+    subtitle: "Cucina tipica valdostana — Aosta",
+    nav_about: "About us", nav_menu: "Menu", nav_gallery: "Photos", nav_reviews: "Reviews", nav_info: "Info",
+    about_title: "About us",
+    about_text: "In the heart of Aosta, Osteria La Vache Folle welcomes you in a rustic, warm atmosphere, with its famous cowbells hanging from the ceiling. Traditional Italian and Aosta Valley cuisine, to be enjoyed with friends or family.",
+    menu_title: "Menu",
+    cat_antipasti: "Starters", cat_primi: "First courses", cat_secondi: "Main courses", cat_drinks: "Cocktails & Beers",
+    ant1_name: "Antipasto démodé", ant1_desc: "Old-fashioned sharing board of cold cuts, cheeses and house specialities",
+    ant2_name: "Salumi misti di nostra produzione", ant2_desc: "Assortment of our own home-cured cold cuts",
+    ant3_name: "Lonzino profumato al genepì con salsa tonnata", ant3_desc: "Pork loin scented with genepì liqueur, tuna-caper sauce",
+    ant4_name: "Insalatina con mele, uova, pomodori, vinaigrette e formaggietto alla piastra", ant4_desc: "Small salad with apples, eggs, tomatoes, vinaigrette and griddled cheese",
+    ant5_name: "Tartare di viande salée su letto di mele condita con olio e limone", ant5_desc: "Cured beef tartare on a bed of apples, dressed with oil and lemon",
+    ant6_name: "Ratatouille di verdure", ant6_desc: "Vegetable ratatouille",
+    pri1_name: "Fonduta di fontina con patate a vapore e pane lardellato", pri1_desc: "Fontina cheese fondue with steamed potatoes and bacon bread",
+    pri2_name: "Zuppa di carne di vacca straccotta con fagioli", pri2_desc: "Slow-cooked beef soup with beans",
+    pri3_name: "Tagliolini al ragù di manzo sfumato al rosmarino", pri3_desc: "Tagliolini pasta with a rosemary-infused beef ragù",
+    pri4_name: "Ravioli alla fonduta spolverati di pane nero", pri4_desc: "Ravioli in cheese fondue, dusted with dark bread crumbs",
+    pri5_name: "Risotto ai funghi porcini e lumache", pri5_desc: "Risotto with porcini mushrooms and snails",
+    pri6_name: "Polenta alla valdostana", pri6_desc: "Polenta gratin, Aosta Valley style (melted cheese)",
+    sec1_name: "Trota iridea \"d'acqua di sorgente di Morgex\" al vino bianco", sec1_desc: "Rainbow trout (from the Morgex spring water) in white wine",
+    sec2_name: "La ValdoSTRana con patate su letto di insalata", sec2_desc: "House meat speciality with potatoes on a bed of salad",
+    sec3_name: "Haché di manzo e maiale su letto di mocetta con patate e lardo", sec3_desc: "Beef and pork patty on cured dried meat (mocetta), with potatoes and lard",
+    sec4_name: "Salsiccia al finocchietto (di nostra produzione) con fonduta e polenta", sec4_desc: "Homemade fennel sausage with cheese fondue and polenta",
+    sec5_name: "Carbonada di vacca con polenta", sec5_desc: "Aosta Valley beef stew served with polenta",
+    sec6_name: "Verdure saltate con pomodoro piccantino e polenta", sec6_desc: "Sautéed vegetables with spicy tomato and polenta",
+    sec7_name: "Entrecôte grigliata con i sali aromatici di Tera Libra", sec7_desc: "Grilled rib-eye steak with Tera Libra aromatic salts",
+    sec8_name: "Entrecôte gratinata con il Bleu d'Aoste", sec8_desc: "Rib-eye steak gratinated with Bleu d'Aoste cheese",
+    sec9_name: "Grigliata di carne mista con zucchine e patate", sec9_desc: "Mixed grilled meats with courgettes and potatoes",
+    drink1: "Cocktails (Americano, Negroni, Sbagliato, Gin Tonic, Gin Lemon, Cuba Libre, Mojito, Margarita, Caipirinha, Caipiroska, Vodka Sour, Whisky Sour, Long Island, Old Fashioned, Daiquiri, Paloma)", drink2: "Tuborg (draught)", drink3: "Grimbergen Blanche (draught)", drink4: "Brooklyn IPA (draught)",
+    coperto: "Cover charge € 3.00 per person (bread, water and homemade digestifs)",
+    gallery_title: "Photos",
+    reserve_title: "Book a table",
+    reserve_text: "Come discover our Aosta Valley flavours. Book now by phone, WhatsApp or e-mail.",
+    reserve_btn: "📞 Book now",
+    reviews_title: "Customer reviews",
+    reviews_count: "Based on 3,666 Google reviews",
+    rev1_text: "\"A perfect place for traditional Italian cuisine. Beautiful rustic decor with cowbells hanging from the ceiling. Wooden tables and antiques that add a mountain atmosphere.\"",
+    rev2_text: "\"In Aosta, La Vache Folle is a treasure of atmosphere and flavours! There were three of us and we were won over by the authentic cuisine.\"",
+    rev3_text: "\"Impeccable service: friendly, welcoming local staff. Very local cuisine and flavours. Parking right out front, ideal for a relaxed evening.\"",
+    rev1_source: "1 month ago", rev2_source: "3 months ago", rev3_source: "5 months ago",
+    map_title: "Find us",
+    info_title: "Information",
+    addr: "Aosta (AO), Italy — exact address on Google Maps",
+    hours_title: "Opening hours",
+    hours_week: "Mon – Tue: 12:00–14:30 / 19:00–22:00",
+    closed: "Wed: closed",
+    hours_weekend: "Thu – Sun: 12:00–14:30 / 19:00–22:00",
+    footer: "All rights reserved."
+  },
+  it: {
+    subtitle: "Cucina tipica valdostana — Aosta",
+    nav_about: "La casa", nav_menu: "Menu", nav_gallery: "Foto", nav_reviews: "Recensioni", nav_info: "Info",
+    about_title: "La casa",
+    about_text: "Nel cuore di Aosta, l'Osteria La Vache Folle vi accoglie in un'atmosfera rustica e calda, con le sue famose campane da mucca appese al soffitto. Una cucina tradizionale italiana e valdostana, da gustare tra amici o in famiglia.",
+    menu_title: "Menu",
+    cat_antipasti: "Antipasti", cat_primi: "Primi piatti", cat_secondi: "Secondi piatti", cat_drinks: "Cocktails & Birre",
+    ant1_name: "Antipasto démodé", ant2_name: "Salumi misti di nostra produzione", ant3_name: "Lonzino profumato al genepì con salsa tonnata", ant4_name: "Insalatina con mele, uova, pomodori, vinaigrette e formaggietto alla piastra", ant5_name: "Tartare di viande salée su letto di mele condita con olio e limone", ant6_name: "Ratatouille di verdure",
+    pri1_name: "Fonduta di fontina con patate a vapore e pane lardellato", pri2_name: "Zuppa di carne di vacca straccotta con fagioli", pri3_name: "Tagliolini al ragù di manzo sfumato al rosmarino", pri4_name: "Ravioli alla fonduta spolverati di pane nero", pri5_name: "Risotto ai funghi porcini e lumache", pri6_name: "Polenta alla valdostana",
+    sec1_name: "Trota iridea \"d'acqua di sorgente di Morgex\" al vino bianco", sec2_name: "La ValdoSTRana con patate su letto di insalata", sec3_name: "Haché di manzo e maiale su letto di mocetta con patate e lardo", sec4_name: "Salsiccia al finocchietto (di nostra produzione) con fonduta e polenta", sec5_name: "Carbonada di vacca con polenta", sec6_name: "Verdure saltate con pomodoro piccantino e polenta", sec7_name: "Entrecôte grigliata con i sali aromatici di Tera Libra", sec8_name: "Entrecôte gratinata con il Bleu d'Aoste", sec9_name: "Grigliata di carne mista con zucchine e patate",
+    drink1: "Cocktails (Americano, Negroni, Sbagliato, Gin Tonic, Gin Lemon, Cuba Libre, Mojito, Margarita, Caipirinha, Caipiroska, Vodka Sour, Whisky Sour, Long Island, Old Fashioned, Daiquiri, Paloma)", drink2: "Tuborg (alla spina)", drink3: "Grimbergen Blanche (alla spina)", drink4: "Brooklyn IPA (alla spina)",
+    coperto: "Coperto € 3.00 a persona (pane, acqua e digestivi di nostra produzione)",
+    gallery_title: "Foto",
+    reserve_title: "Prenota un tavolo",
+    reserve_text: "Venite a scoprire i nostri sapori valdostani. Prenotate subito per telefono, WhatsApp o e-mail.",
+    reserve_btn: "📞 Prenota ora",
+    reviews_title: "Recensioni dei clienti",
+    reviews_count: "Basato su 3.666 recensioni Google",
+    rev1_text: "\"Un posto perfetto per la cucina italiana tradizionale. Splendido arredamento rustico con campane da mucca appese al soffitto. Tavoli in legno e oggetti antichi che aggiungono un'atmosfera di montagna.\"",
+    rev2_text: "\"Ad Aosta, La Vache Folle è un tesoro di atmosfera e sapori! Eravamo in tre e siamo stati conquistati dalla cucina autentica.\"",
+    rev3_text: "\"Servizio impeccabile: personale del posto, caloroso e accogliente. Cucina e sapori molto locali. Parcheggio proprio davanti, ideale per una serata rilassata.\"",
+    rev1_source: "1 mese fa", rev2_source: "3 mesi fa", rev3_source: "5 mesi fa",
+    map_title: "Dove siamo",
+    info_title: "Informazioni",
+    addr: "Aosta (AO), Italia — indirizzo esatto su Google Maps",
+    hours_title: "Orari di apertura",
+    hours_week: "Lun – Mar: 12:00–14:30 / 19:00–22:00",
+    closed: "Mer: chiuso",
+    hours_weekend: "Gio – Dom: 12:00–14:30 / 19:00–22:00",
+    footer: "Tutti i diritti riservati."
+  }
+};
+/* ============ LANGUAGE SWITCHING ============ */
+function applyTranslations(lang) {
+  const dict = translations[lang] || translations.fr;
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    const val = dict[key];
+    if (el.classList.contains('desc')) {
+      /* description lines only show when a translation exists for this language
+         (Italian keeps only the original dish name, no redundant description) */
+      if (val) {
+        el.textContent = val;
+        el.style.display = '';
+      } else {
+        el.textContent = '';
+        el.style.display = 'none';
+      }
+    } else if (val !== undefined) {
+      el.textContent = val;
+    }
+  });
+  document.documentElement.setAttribute('lang', lang);
+}
+
+function setLang(lang) {
+  applyTranslations(lang);
+  document.querySelectorAll('.lang-switch button').forEach(btn => btn.classList.remove('active'));
+  const activeBtn = document.getElementById('btn-' + lang);
+  if (activeBtn) activeBtn.classList.add('active');
+  try { localStorage.setItem('osteria_lang', lang); } catch (e) {}
+}
+
+/* ============ LIGHTBOX / GALLERY ============ */
+const galleryImages = [
+  { src: 'images/salumi.jpg', alt: 'Salumi e formaggi' },
+  { src: 'images/cocktail.jpg', alt: 'Cocktail e birra' },
+  { src: 'images/menu-board.jpg', alt: 'Menu cocktails' },
+  { src: 'images/spritz.jpg', alt: 'Spritz' },
+  { src: 'images/margarita.jpg', alt: 'Margarita' },
+  { src: 'images/mojito.jpg', alt: 'Mojito' }
+];
+let currentImageIndex = 0;
+
+function openLightbox(index) {
+  currentImageIndex = index;
+  const lightbox = document.getElementById('lightbox');
+  const img = document.getElementById('lightboxImg');
+  img.src = galleryImages[index].src;
+  img.alt = galleryImages[index].alt;
+  lightbox.classList.add('active');
+}
+
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('active');
+}
+
+function changeImage(direction) {
+  currentImageIndex = (currentImageIndex + direction + galleryImages.length) % galleryImages.length;
+  const img = document.getElementById('lightboxImg');
+  img.src = galleryImages[currentImageIndex].src;
+  img.alt = galleryImages[currentImageIndex].alt;
+}
+
+document.addEventListener('keydown', (e) => {
+  if (!document.getElementById('lightbox').classList.contains('active')) return;
+  if (e.key === 'Escape') closeLightbox();
+  if (e.key === 'ArrowLeft') changeImage(-1);
+  if (e.key === 'ArrowRight') changeImage(1);
+});
+
+document.getElementById('lightbox').addEventListener('click', (e) => {
+  if (e.target.id === 'lightbox') closeLightbox();
+});
+
+/* ============ INIT ============ */
+document.getElementById('year').textContent = new Date().getFullYear();
+
+let savedLang = 'fr';
+try { savedLang = localStorage.getItem('osteria_lang') || 'fr'; } catch (e) {}
+setLang(savedLang);
+</script>
+
+</body>
+</html>
