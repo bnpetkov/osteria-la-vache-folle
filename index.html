@@ -127,8 +127,8 @@
   .menu-item .price { color: var(--brown); font-weight: bold; white-space: nowrap; }
 
   /* ---------- GALLERY ---------- */
-  .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-  @media (max-width: 700px) { .gallery { grid-template-columns: 1fr 1fr; } }
+  .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; justify-content: center; max-width: 360px; margin: 0 auto; }
+  @media (max-width: 700px) { .gallery { grid-template-columns: 1fr; max-width: 280px; } }
   .gallery img {
     width: 100%; height: 220px; object-fit: cover;
     border-radius: 6px; border: 3px solid #fff;
@@ -166,22 +166,6 @@
     cursor: pointer;
     line-height: 1;
   }
-  .lightbox .nav-btn {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    font-size: 2.5rem;
-    color: #fff;
-    background: rgba(255,255,255,0.1);
-    border: none;
-    cursor: pointer;
-    padding: 10px 18px;
-    border-radius: 6px;
-    transition: background 0.2s;
-  }
-  .lightbox .nav-btn:hover { background: rgba(255,255,255,0.25); }
-  .lightbox .prev { left: 20px; }
-  .lightbox .next { right: 20px; }
   /* ---------- RESERVATION ---------- */
   .reserve-section {
     background: linear-gradient(rgba(43,33,24,0.85), rgba(43,33,24,0.85)),
@@ -303,7 +287,6 @@
     Une cuisine traditionnelle italienne et valdostana, à savourer entre amis ou en famille.
   </p>
 </section>
-
 <!-- MENU -->
 <section id="menu">
   <h2 data-i18n="menu_title">Menu</h2>
@@ -439,11 +422,6 @@
   <h2 data-i18n="gallery_title">Photos</h2>
   <div class="gallery" id="galleryGrid">
     <img src="images/salumi.jpg" alt="Salumi e formaggi" onclick="openLightbox(0)">
-    <img src="images/cocktail.jpg" alt="Cocktail e birra" onclick="openLightbox(1)">
-    <img src="images/menu-board.jpg" alt="Menu cocktails" onclick="openLightbox(2)">
-    <img src="images/spritz.jpg" alt="Spritz" onclick="openLightbox(3)">
-    <img src="images/margarita.jpg" alt="Margarita" onclick="openLightbox(4)">
-    <img src="images/mojito.jpg" alt="Mojito" onclick="openLightbox(5)">
   </div>
 </section>
 <!-- RESERVATION -->
@@ -455,7 +433,6 @@
     📞 Réserver maintenant
   </a>
 </section>
-
 <!-- REVIEWS -->
 <section id="reviews">
   <h2 data-i18n="reviews_title">Avis des clients</h2>
@@ -497,7 +474,6 @@
     </iframe>
   </div>
 </section>
-
 <!-- INFO -->
 <section id="info">
   <h2 data-i18n="info_title">Informations</h2>
@@ -521,9 +497,7 @@
 <!-- LIGHTBOX -->
 <div class="lightbox" id="lightbox">
   <button class="close" onclick="closeLightbox()">×</button>
-  <button class="nav-btn prev" onclick="changeImage(-1)">‹</button>
   <img id="lightboxImg" src="" alt="">
-  <button class="nav-btn next" onclick="changeImage(1)">›</button>
 </div>
 <script>
 /* ============ TRANSLATIONS ============ */
@@ -691,17 +665,10 @@ function setLang(lang) {
 
 /* ============ LIGHTBOX / GALLERY ============ */
 const galleryImages = [
-  { src: 'images/salumi.jpg', alt: 'Salumi e formaggi' },
-  { src: 'images/cocktail.jpg', alt: 'Cocktail e birra' },
-  { src: 'images/menu-board.jpg', alt: 'Menu cocktails' },
-  { src: 'images/spritz.jpg', alt: 'Spritz' },
-  { src: 'images/margarita.jpg', alt: 'Margarita' },
-  { src: 'images/mojito.jpg', alt: 'Mojito' }
+  { src: 'images/salumi.jpg', alt: 'Salumi e formaggi' }
 ];
-let currentImageIndex = 0;
 
 function openLightbox(index) {
-  currentImageIndex = index;
   const lightbox = document.getElementById('lightbox');
   const img = document.getElementById('lightboxImg');
   img.src = galleryImages[index].src;
@@ -713,18 +680,9 @@ function closeLightbox() {
   document.getElementById('lightbox').classList.remove('active');
 }
 
-function changeImage(direction) {
-  currentImageIndex = (currentImageIndex + direction + galleryImages.length) % galleryImages.length;
-  const img = document.getElementById('lightboxImg');
-  img.src = galleryImages[currentImageIndex].src;
-  img.alt = galleryImages[currentImageIndex].alt;
-}
-
 document.addEventListener('keydown', (e) => {
   if (!document.getElementById('lightbox').classList.contains('active')) return;
   if (e.key === 'Escape') closeLightbox();
-  if (e.key === 'ArrowLeft') changeImage(-1);
-  if (e.key === 'ArrowRight') changeImage(1);
 });
 
 document.getElementById('lightbox').addEventListener('click', (e) => {
