@@ -438,6 +438,11 @@
   <h2 data-i18n="gallery_title">Photos</h2>
   <div class="gallery" id="galleryGrid">
     <img src="images/salumi.jpg" alt="Salumi e formaggi" onclick="openLightbox(0)">
+    <img src="images/tiramisu.jpg" alt="Tiramisu maison" onclick="openLightbox(1)">
+    <img src="images/plateau.jpg" alt="Plateau de charcuterie et vin" onclick="openLightbox(2)">
+    <img src="images/fondue.jpg" alt="Fondue au fromage" onclick="openLightbox(3)">
+    <img src="images/interieur.jpg" alt="Intérieur du restaurant" onclick="openLightbox(4)">
+    <img src="images/facade.jpg" alt="Façade de l'Osteria La Vache Folle" onclick="openLightbox(5)">
   </div>
 </section>
 <!-- RESERVATION -->
@@ -695,7 +700,12 @@ function setLang(lang) {
 
 /* ============ LIGHTBOX / GALLERY ============ */
 const galleryImages = [
-  { src: 'images/salumi.jpg', alt: 'Salumi e formaggi' }
+  { src: 'images/salumi.jpg', alt: 'Salumi e formaggi' },
+  { src: 'images/tiramisu.jpg', alt: 'Tiramisu maison' },
+  { src: 'images/plateau.jpg', alt: 'Plateau de charcuterie et vin' },
+  { src: 'images/fondue.jpg', alt: 'Fondue au fromage' },
+  { src: 'images/interieur.jpg', alt: 'Intérieur du restaurant' },
+  { src: 'images/facade.jpg', alt: "Façade de l'Osteria La Vache Folle" }
 ];
 
 function openLightbox(index) {
