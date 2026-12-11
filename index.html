@@ -257,6 +257,21 @@
     padding: 20px;
     font-size: 0.85rem;
   }
+
+  .partner-section {
+    text-align: center;
+    padding: 18px 20px;
+    background: var(--cream);
+    border-top: 1px solid rgba(90,62,43,0.15);
+    border-bottom: 1px solid rgba(90,62,43,0.15);
+    font-size: 0.95rem;
+  }
+  .partner-section a {
+    color: var(--red);
+    font-weight: bold;
+    text-decoration: none;
+  }
+  .partner-section a:hover { text-decoration: underline; }
 </style>
 </head>
 <body>
@@ -510,6 +525,11 @@
   </div>
 </section>
 
+<!-- PARTNER -->
+<section class="partner-section">
+  <p><span data-i18n="partner_pre">Vous apprenez le français ? Découvrez</span> <a href="https://pont-des-langues.ch" target="_blank">Pont des langues</a><span data-i18n="partner_post">, notre appli de français en ligne.</span></p>
+</section>
+
 <footer>
   <p>© <span id="year">2026</span> Osteria La Vache Folle — Aosta. <span data-i18n="footer">Tous droits réservés.</span></p>
 </footer>
@@ -575,7 +595,9 @@ const translations = {
     hours_week: "Lun – Mar : 12:00–14:30 / 19:00–22:00",
     closed: "Mer : fermé",
     hours_weekend: "Jeu – Dim : 12:00–14:30 / 19:00–22:00",
-    footer: "Tous droits réservés."
+    footer: "Tous droits réservés.",
+    partner_pre: "Vous apprenez le français ? Découvrez",
+    partner_post: ", notre appli de français en ligne."
   },
   en: {
     subtitle: "Cucina tipica valdostana — Aosta",
@@ -630,7 +652,9 @@ const translations = {
     hours_week: "Mon – Tue: 12:00–14:30 / 19:00–22:00",
     closed: "Wed: closed",
     hours_weekend: "Thu – Sun: 12:00–14:30 / 19:00–22:00",
-    footer: "All rights reserved."
+    footer: "All rights reserved.",
+    partner_pre: "Learning French? Check out",
+    partner_post: ", our online French learning app."
   },
   it: {
     subtitle: "Cucina tipica valdostana — Aosta",
@@ -663,7 +687,9 @@ const translations = {
     hours_week: "Lun – Mar: 12:00–14:30 / 19:00–22:00",
     closed: "Mer: chiuso",
     hours_weekend: "Gio – Dom: 12:00–14:30 / 19:00–22:00",
-    footer: "Tutti i diritti riservati."
+    footer: "Tutti i diritti riservati.",
+    partner_pre: "Stai imparando il francese? Scopri",
+    partner_post: ", la nostra app online per imparare il francese."
   }
 };
 /* ============ LANGUAGE SWITCHING ============ */
