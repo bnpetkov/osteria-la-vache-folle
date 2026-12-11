@@ -258,21 +258,10 @@
     font-size: 0.85rem;
   }
 
-  .partner-section {
-    text-align: center;
-    padding: 18px 20px;
-    background: var(--cream);
-    border-top: 1px solid rgba(90,62,43,0.15);
-    border-bottom: 1px solid rgba(90,62,43,0.15);
-    font-size: 0.95rem;
-  }
-  .partner-section a {
-    color: var(--red);
-    font-weight: bold;
-    text-decoration: none;
-  }
-  .partner-section a:hover { text-decoration: underline; }
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
 </head>
 <body>
 <header>
@@ -525,11 +514,6 @@
   </div>
 </section>
 
-<!-- PARTNER -->
-<section class="partner-section">
-  <p><span data-i18n="partner_pre">Vous apprenez le français ? Découvrez</span> <a href="https://pont-des-langues.ch" target="_blank">Pont des langues</a><span data-i18n="partner_post">, notre appli de français en ligne.</span></p>
-</section>
-
 <footer>
   <p>© <span id="year">2026</span> Osteria La Vache Folle — Aosta. <span data-i18n="footer">Tous droits réservés.</span></p>
 </footer>
@@ -596,8 +580,6 @@ const translations = {
     closed: "Mer : fermé",
     hours_weekend: "Jeu – Dim : 12:00–14:30 / 19:00–22:00",
     footer: "Tous droits réservés.",
-    partner_pre: "Vous apprenez le français ? Découvrez",
-    partner_post: ", notre appli de français en ligne."
   },
   en: {
     subtitle: "Cucina tipica valdostana — Aosta",
@@ -653,8 +635,6 @@ const translations = {
     closed: "Wed: closed",
     hours_weekend: "Thu – Sun: 12:00–14:30 / 19:00–22:00",
     footer: "All rights reserved.",
-    partner_pre: "Learning French? Check out",
-    partner_post: ", our online French learning app."
   },
   it: {
     subtitle: "Cucina tipica valdostana — Aosta",
@@ -688,8 +668,6 @@ const translations = {
     closed: "Mer: chiuso",
     hours_weekend: "Gio – Dom: 12:00–14:30 / 19:00–22:00",
     footer: "Tutti i diritti riservati.",
-    partner_pre: "Stai imparando il francese? Scopri",
-    partner_post: ", la nostra app online per imparare il francese."
   }
 };
 /* ============ LANGUAGE SWITCHING ============ */
@@ -761,6 +739,97 @@ let savedLang = 'fr';
 try { savedLang = localStorage.getItem('osteria_lang') || 'fr'; } catch (e) {}
 setLang(savedLang);
 </script>
+
+<!-- PARTNER FLOATING BADGE -->
+<div id="pdl-floating-badge" style="position:fixed;right:14px;bottom:14px;z-index:9999;width:210px;height:70px;border-radius:28px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.28)">
+  <a href="https://pont-des-langues.ch" target="_blank" rel="noopener" aria-label="Pont des langues" style="display:block;width:600px;height:200px;transform:scale(0.35);transform-origin:top left;text-decoration:none;color:#2d2a32">
+    <div style="width:600px;height:200px;box-sizing:border-box;padding:6px 22px 8px;display:flex;flex-direction:column;background:#fdf6ec;border:2px solid #eadfce;font-family:'Nunito',system-ui,sans-serif;overflow:hidden;position:relative">
+      <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-56%);width:380px;height:140px;border-radius:50%;background:#f4b400;opacity:.16;z-index:0"></div>
+      <svg width="600" height="98" viewBox="0 0 600 118" preserveAspectRatio="none" style="display:block;z-index:1" aria-hidden="true">
+        <path d="M15,92 L585,92" stroke="#2d2a32" stroke-width="5" stroke-linecap="round"/>
+        <line x1="70" y1="92" x2="70" y2="36" stroke="#2a9d8f" stroke-width="3.5" stroke-linecap="round"/>
+        <line x1="70" y1="40" x2="52" y2="92" stroke="#e4572e" stroke-width="2" opacity=".6"/>
+        <line x1="70" y1="40" x2="88" y2="92" stroke="#e4572e" stroke-width="2" opacity=".6"/>
+        <line x1="70" y1="40" x2="32" y2="92" stroke="#e4572e" stroke-width="2" opacity=".6"/>
+        <line x1="70" y1="40" x2="108" y2="92" stroke="#e4572e" stroke-width="2" opacity=".6"/>
+        <line x1="70" y1="40" x2="15" y2="92" stroke="#e4572e" stroke-width="2" opacity=".6"/>
+        <line x1="70" y1="40" x2="128" y2="92" stroke="#e4572e" stroke-width="2" opacity=".6"/>
+        <line x1="70" y1="92" x2="70" y2="107" stroke="#2a9d8f" stroke-width="5" stroke-linecap="round"/>
+        <line x1="185" y1="92" x2="185" y2="20" stroke="#2a9d8f" stroke-width="3.5" stroke-linecap="round"/>
+        <line x1="185" y1="24" x2="167" y2="92" stroke="#e4572e" stroke-width="2" opacity=".6"/>
+        <line x1="185" y1="24" x2="203" y2="92" stroke="#e4572e" stroke-width="2" opacity=".6"/>
+        <line x1="185" y1="24" x2="147" y2="92" stroke="#e4572e" stroke-width="2" opacity=".6"/>
+        <line x1="185" y1="24" x2="223" y2="92" stroke="#e4572e" stroke-width="2" opacity=".6"/>
+        <line x1="185" y1="24" x2="127" y2="92" stroke="#e4572e" stroke-width="2" opacity=".6"/>
+        <line x1="185" y1="24" x2="243" y2="92" stroke="#e4572e" stroke-width="2" opacity=".6"/>
+        <line x1="185" y1="92" x2="185" y2="107" stroke="#2a9d8f" stroke-width="5" stroke-linecap="round"/>
+        <line x1="300" y1="92" x2="300" y2="12" stroke="#2a9d8f" stroke-width="3.5" stroke-linecap="round"/>
+        <line x1="300" y1="16" x2="282" y2="92" stroke="#e4572e" stroke-width="2" opacity=".6"/>
+        <line x1="300" y1="16" x2="318" y2="92" stroke="#e4572e" stroke-width="2" opacity=".6"/>
+        <line x1="300" y1="16" x2="262" y2="92" stroke="#e4572e" stroke-width="2" opacity=".6"/>
+        <line x1="300" y1="16" x2="338" y2="92" stroke="#e4572e" stroke-width="2" opacity=".6"/>
+        <line x1="300" y1="16" x2="242" y2="92" stroke="#e4572e" stroke-width="2" opacity=".6"/>
+        <line x1="300" y1="16" x2="358" y2="92" stroke="#e4572e" stroke-width="2" opacity=".6"/>
+        <line x1="300" y1="92" x2="300" y2="107" stroke="#2a9d8f" stroke-width="5" stroke-linecap="round"/>
+        <line x1="415" y1="92" x2="415" y2="24" stroke="#2a9d8f" stroke-width="3.5" stroke-linecap="round"/>
+        <line x1="415" y1="28" x2="397" y2="92" stroke="#e4572e" stroke-width="2" opacity=".6"/>
+        <line x1="415" y1="28" x2="433" y2="92" stroke="#e4572e" stroke-width="2" opacity=".6"/>
+        <line x1="415" y1="28" x2="377" y2="92" stroke="#e4572e" stroke-width="2" opacity=".6"/>
+        <line x1="415" y1="28" x2="453" y2="92" stroke="#e4572e" stroke-width="2" opacity=".6"/>
+        <line x1="415" y1="28" x2="357" y2="92" stroke="#e4572e" stroke-width="2" opacity=".6"/>
+        <line x1="415" y1="28" x2="473" y2="92" stroke="#e4572e" stroke-width="2" opacity=".6"/>
+        <line x1="415" y1="92" x2="415" y2="107" stroke="#2a9d8f" stroke-width="5" stroke-linecap="round"/>
+        <line x1="530" y1="92" x2="530" y2="44" stroke="#2a9d8f" stroke-width="3.5" stroke-linecap="round"/>
+        <line x1="530" y1="48" x2="512" y2="92" stroke="#e4572e" stroke-width="2" opacity=".6"/>
+        <line x1="530" y1="48" x2="548" y2="92" stroke="#e4572e" stroke-width="2" opacity=".6"/>
+        <line x1="530" y1="48" x2="492" y2="92" stroke="#e4572e" stroke-width="2" opacity=".6"/>
+        <line x1="530" y1="48" x2="568" y2="92" stroke="#e4572e" stroke-width="2" opacity=".6"/>
+        <line x1="530" y1="48" x2="472" y2="92" stroke="#e4572e" stroke-width="2" opacity=".6"/>
+        <line x1="530" y1="48" x2="585" y2="92" stroke="#e4572e" stroke-width="2" opacity=".6"/>
+        <line x1="530" y1="92" x2="530" y2="107" stroke="#2a9d8f" stroke-width="5" stroke-linecap="round"/>
+        <ellipse cx="300" cy="104" rx="260" ry="6" fill="#2d2a32" opacity=".08"/>
+      </svg>
+      <div style="display:flex;justify-content:space-between;margin-top:-30px;padding:0 10px;z-index:2;position:relative">
+        <div style="width:36px;height:36px;border-radius:50%;overflow:hidden;display:flex;border:3px solid #fdf6ec;box-shadow:0 2px 6px rgba(0,0,0,.2)">
+          <div style="flex:1;background:#009246"></div>
+          <div style="flex:1;background:#ffffff"></div>
+          <div style="flex:1;background:#ce2b37"></div>
+        </div>
+        <div style="width:36px;height:36px;border-radius:50%;background:#f4b400;display:flex;align-items:center;justify-content:center;border:3px solid #fdf6ec;box-shadow:0 2px 6px rgba(0,0,0,.2)">
+          <span style="font-size:13px;font-weight:900;color:#2d2a32">18</span>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:4px;z-index:2;position:relative">
+        <div style="display:flex;flex-direction:column;gap:2px;min-width:0">
+          <h1 style="margin:0;font-size:17px;line-height:1.15;font-weight:900;color:#2d2a32;white-space:nowrap">
+            <span style="color:#e4572e">18 lingue</span>. Un'unica famiglia.
+          </h1>
+          <div style="font-size:11px;font-weight:700;color:#6b6570;line-height:1.2;white-space:nowrap">
+            Lezioni interattive e divertenti, per ogni età.
+          </div>
+        </div>
+        <span style="flex:none;display:inline-block;background:#e4572e;color:#fff;font-weight:800;font-size:13.5px;padding:9px 18px;border-radius:999px;white-space:nowrap">
+          Scopri →
+        </span>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:center;gap:7px;margin-top:5px;z-index:2;position:relative">
+        <div style="width:20px;height:20px;border-radius:50%;overflow:hidden;display:flex;flex:none;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.2)"><div style="flex:1;background:#002395"></div><div style="flex:1;background:#fff"></div><div style="flex:1;background:#ed2939"></div></div>
+        <div style="width:20px;height:20px;border-radius:50%;overflow:hidden;display:flex;flex-direction:column;flex:none;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.2)"><div style="flex:3;background:#aa151b"></div><div style="flex:2;background:#f1bf00"></div><div style="flex:3;background:#aa151b"></div></div>
+        <div style="width:20px;height:20px;border-radius:50%;overflow:hidden;display:flex;flex:none;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.2)"><div style="flex:2;background:#046a38"></div><div style="flex:3;background:#da291c"></div></div>
+        <div style="width:20px;height:20px;border-radius:50%;overflow:hidden;display:flex;flex-direction:column;flex:none;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.2)"><div style="flex:1;background:#000"></div><div style="flex:1;background:#dd0000"></div><div style="flex:1;background:#ffce00"></div></div>
+        <div style="width:20px;height:20px;border-radius:50%;overflow:hidden;display:flex;flex-direction:column;flex:none;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.2)"><div style="flex:2;background:#fff"></div><div style="flex:2;background:#0039a6"></div><div style="flex:2;background:#d52b1e"></div></div>
+        <div style="width:20px;height:20px;border-radius:50%;overflow:hidden;display:flex;flex:none;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.2)"><div style="flex:1;background:#002b7f"></div><div style="flex:1;background:#fcd116"></div><div style="flex:1;background:#ce1126"></div></div>
+      </div>
+    </div>
+  </a>
+  <button onclick="event.preventDefault();event.stopPropagation();document.getElementById('pdl-floating-badge').style.display='none'" aria-label="Chiudi" style="position:absolute;top:4px;right:4px;width:20px;height:20px;border-radius:50%;background:#2d2a32;color:#fff;border:2px solid #fdf6ec;font-size:12px;line-height:1;cursor:pointer;z-index:3;padding:0">×</button>
+</div>
+<style>
+  @media (max-width:480px){
+    #pdl-floating-badge{width:170px;height:56.67px}
+    #pdl-floating-badge > a{transform:scale(0.2833)}
+  }
+</style>
 
 </body>
 </html>
